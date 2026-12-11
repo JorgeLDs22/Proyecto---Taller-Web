@@ -20,7 +20,10 @@ button, input { font: inherit; }
 .skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 12px 16px; color: #fff; background: var(--navy); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .login-layout { display: grid; min-height: 100vh; grid-template-columns: 1fr 1fr; }
-.login-visual { position: relative; display: flex; min-height: 100vh; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 38px 9%; color: #fff; background: linear-gradient(160deg, rgb(9 34 52 / 54%), rgb(9 34 52 / 90%)), url("../img/fondo-login.jpg") center / cover no-repeat; }
+.login-visual { position: relative; display: flex; min-height: 100vh; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 38px 9%; color: #fff; background: linear-gradient(160deg, rgb(9 34 52 / 54%), rgb(9 34 52 / 90%)), url("../img/fondo-login.jpg") center / cover no-repeat; isolation: isolate; }
+.login-visual > :not(.login-gallery-layer) { position: relative; z-index: 1; }
+.login-gallery-layer { position: absolute; z-index: -1; inset: 0; background-position: center; background-size: cover; opacity: 0; transition: opacity 1s ease; }
+.login-gallery-layer.is-active { opacity: 1; }
 .brand { display: inline-flex; width: fit-content; align-items: center; gap: 12px; }
 .brand img { width: 50px; height: 50px; object-fit: contain; }
 .brand span { display: grid; gap: 2px; }
@@ -127,29 +130,61 @@ button, input { font: inherit; }
 .content-modal { position: fixed; top: 50%; left: 50%; width: min(560px, calc(100% - 32px)); max-height: 85vh; padding: 35px; color: var(--ink); border: 0; border-top: 4px solid var(--gold); background: var(--surface); box-shadow: 0 24px 80px rgb(0 0 0 / 35%); transform: translate(-50%, -50%); }
 .content-modal::backdrop { background: rgb(5 15 24 / 68%); backdrop-filter: blur(3px); }
 .modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; color: var(--ink); border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 23px; }
-[data-theme="dark"] .forgot-password-link { color: var(--gold); }
+:is(html.dark-mode, html[data-theme="dark"]) .forgot-password-link { color: var(--gold); }
 .role-option, .login-form input, .sign-out-button { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
-[data-theme="dark"] {
+:is(html.dark-mode, html[data-theme="dark"]) {
   color-scheme: dark;
   --surface: #111922;
   --surface-soft: #19232d;
-  --ink: #e8edf0;
-  --muted: #a8b4bc;
-  --line: #34414d;
+  --ink: #f2f6f8;
+  --muted: #c5d0d6;
+  --line: #71828e;
+  --gold: #f0cf88;
 }
-[data-theme="dark"] body, [data-theme="dark"] .login-panel { color: var(--ink); background: var(--surface); }
-[data-theme="dark"] .theme-toggle { color: var(--ink); }
-[data-theme="dark"] .role-option { color: var(--ink); background: var(--surface-soft); }
-[data-theme="dark"] .role-option.is-selected { border-color: var(--gold); background: #202c37; box-shadow: inset 0 0 0 1px var(--gold); }
-[data-theme="dark"] .role-option strong, [data-theme="dark"] .login-form > label, [data-theme="dark"] .password-label label { color: var(--ink); }
-[data-theme="dark"] .login-form input { color: var(--ink); border-color: var(--line); background: #19232d; }
-[data-theme="dark"] .login-form input::placeholder { color: #84929b; }
-[data-theme="dark"] .password-toggle, [data-theme="dark"] .back-link, [data-theme="dark"] .login-footer a { color: #d7ad60; }
-[data-theme="dark"] .login-content h2 em { color: var(--gold); }
-[data-theme="dark"] .dashboard-item, [data-theme="dark"] .dashboard-empty, [data-theme="dark"] .sign-out-button { color: var(--ink); border-color: var(--line); background: var(--surface-soft); }
-[data-theme="dark"] .dashboard-section h3, [data-theme="dark"] .dashboard-item strong, [data-theme="dark"] .dashboard-heading h2 span { color: var(--ink); }
-[data-theme="dark"] .login-help a { color: var(--gold); }
-[data-theme="dark"] .login-footer { color: #84929b; }
+:is(html.dark-mode, html[data-theme="dark"]) .eyebrow { color: #f0cf88; }
+:is(html.dark-mode, html[data-theme="dark"]) body,
+:is(html.dark-mode, html[data-theme="dark"]) .login-panel { color: var(--ink); background: var(--surface); }
+:is(html.dark-mode, html[data-theme="dark"]) .theme-toggle { color: var(--ink); }
+:is(html.dark-mode, html[data-theme="dark"]) .role-option { color: var(--ink); border-color: var(--line); background: var(--surface-soft); }
+:is(html.dark-mode, html[data-theme="dark"]) .role-option.is-selected { border-color: var(--gold); background: #202c37; box-shadow: inset 0 0 0 1px var(--gold); }
+:is(html.dark-mode, html[data-theme="dark"]) .role-option strong,
+:is(html.dark-mode, html[data-theme="dark"]) .login-form > label,
+:is(html.dark-mode, html[data-theme="dark"]) .password-label label { color: var(--ink); }
+:is(html.dark-mode, html[data-theme="dark"]) .login-form input { color: var(--ink); border-color: var(--line); background: #19232d; }
+:is(html.dark-mode, html[data-theme="dark"]) .login-form input::placeholder { color: #c5d0d6; opacity: 1; }
+:is(html.dark-mode, html[data-theme="dark"]) .password-toggle,
+:is(html.dark-mode, html[data-theme="dark"]) .back-link,
+:is(html.dark-mode, html[data-theme="dark"]) .login-footer a { color: #f0cf88; }
+:is(html.dark-mode, html[data-theme="dark"]) .login-content h2 em { color: var(--gold); }
+:is(html.dark-mode, html[data-theme="dark"]) .dashboard-item,
+:is(html.dark-mode, html[data-theme="dark"]) .dashboard-empty,
+:is(html.dark-mode, html[data-theme="dark"]) .sign-out-button { color: var(--ink); border-color: var(--line); background: var(--surface-soft); }
+:is(html.dark-mode, html[data-theme="dark"]) .dashboard-section h3,
+:is(html.dark-mode, html[data-theme="dark"]) .dashboard-item strong,
+:is(html.dark-mode, html[data-theme="dark"]) .dashboard-heading h2 span { color: var(--ink); }
+:is(html.dark-mode, html[data-theme="dark"]) .login-help a { color: var(--gold); }
+:is(html.dark-mode, html[data-theme="dark"]) .login-footer { color: #c5d0d6; }
+:is(html.dark-mode, html[data-theme="dark"]) .login-footnote { border: 1px solid var(--line); background: var(--surface-soft); }
+:is(html.dark-mode, html[data-theme="dark"]) .login-footnote p { color: #c5d0d6; }
+:is(html.dark-mode, html[data-theme="dark"]) .visual-bottom { color: #dce5e9; }
+:is(html.dark-mode, html[data-theme="dark"]) .form-status[data-state="error"] { color: #ffc2b8; }
+:is(html.dark-mode, html[data-theme="dark"]) .form-status[data-state="success"] { color: #b9efce; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .login-gallery-layer { transition: none; }
 }
+.admin-panel { align-items: start; }
+.admin-content-forms { display: grid; gap: 20px; }
+.admin-content-forms h3 { margin: 8px 0 0; color: #102f4a; font-family: var(--font-display); font-size: 15px; }
+.admin-list { display: grid; gap: 8px; margin-top: 20px; }
+.admin-list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid var(--intranet-border); background: #f8fafb; }
+.admin-list-item > span { display: grid; gap: 3px; color: #253947; font-size: 11px; }
+.admin-list-item small { color: #71818a; font-size: 10px; }
+.admin-list-item button { flex: 0 0 auto; padding: 6px 8px; color: #8d3434; border: 1px solid var(--intranet-border); background: #fff; cursor: pointer; font-size: 10px; font-weight: 700; }
+.admin-list-item a { color: #102f4a; font-size: 10px; font-weight: 700; text-decoration: underline; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-content-forms h3 { color: #f2f6f8; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-list-item { border-color: var(--line); background: #111922; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-list-item > span { color: #f2f6f8; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-list-item small { color: #c5d0d6; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-list-item button { color: #ffc2b8; border-color: var(--line); background: #19232d; }
+:is(html.dark-mode, html[data-theme="dark"]) .admin-list-item a { color: #f0cf88; }

@@ -14,24 +14,38 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <!-- Cabecera institucional: navegación, búsqueda de oferta y preferencia de visualización. -->
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="UNIP, inicio">
       <img src="assets/img/logo.png" alt="" width="58" height="58">
       <span><strong>UNIP</strong><small>Universidad</small></span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
-      <a href="#nosotros">Nosotros</a>
-      <a href="#carreras">Carreras</a>
-      <a href="#malla">Malla curricular</a>
-      <a href="#admision">Admisión</a>
-      <a class="nav-login" href="login.html">Intranet <span aria-hidden="true">↗</span></a>
-    </nav>
+    <div class="header-tools">
+      <form class="site-search" role="search" action="#carreras" data-career-search-form>
+        <label class="visually-hidden" for="academic-search">Buscar carreras por nombre o facultad</label>
+        <input id="academic-search" name="q" type="search" placeholder="Buscar carreras" autocomplete="off" aria-controls="career-list" data-career-search>
+        <button type="submit" aria-label="Buscar en la oferta académica">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+      </form>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false">
         <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo oscuro</span>
       </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+      <a href="#nosotros">La Universidad</a>
+      <a href="#admision">Admisión</a>
+      <a href="#carreras">Pregrado</a>
+      <a href="#carreras">Posgrado</a>
+      <a href="#carreras">Educación Continua</a>
+      <a href="#nosotros">Investigación</a>
+      <a href="#nosotros">Noticias</a>
+      <a href="#nosotros">Eventos</a>
+      <a class="nav-login" href="login.html">Intranet <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
   <main id="contenido">
@@ -64,6 +78,7 @@
       </div>
     </section>
 
+    <!-- Oferta organizada por facultades; los programas de muestra se identifican como referenciales. -->
     <section class="careers-section" id="carreras">
       <div class="section-wrap">
         <div class="section-heading">
@@ -71,55 +86,85 @@
             <p class="eyebrow"><span></span> Encuentra tu camino</p>
             <h2>Ideas que se convierten<br>en <em>profesión.</em></h2>
           </div>
-          <p class="section-description">Explora distintas áreas de interés y encuentra la que conecta con tu vocación. Consulta con admisión la oferta académica vigente.</p>
+          <p class="section-description">Explora las áreas académicas por facultad. La búsqueda de la cabecera filtra carreras y facultades; consulta con admisión la oferta oficial vigente.</p>
         </div>
-        <div class="career-carousel">
-          <div class="career-grid" data-program-list aria-live="polite">
-          <article class="career-card">
-            <img src="assets/img/carrera1.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">01</span><strong>Innovación y tecnología</strong><span class="career-summary">Ideas para resolver los retos del futuro.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="career-card">
-            <img src="assets/img/carrera2.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">02</span><strong>Gestión y negocios</strong><span class="career-summary">Visión para crear y liderar proyectos.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="career-card">
-            <img src="assets/img/carrera3.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">03</span><strong>Educación y sociedad</strong><span class="career-summary">Conocimiento que impulsa comunidades.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="career-card">
-            <img src="assets/img/carrera4.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">04</span><strong>Salud y bienestar</strong><span class="career-summary">Compromiso con una mejor calidad de vida.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="career-card">
-            <img src="assets/img/carrera5.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">05</span><strong>Derecho y ciudadanía</strong><span class="career-summary">Herramientas para construir una sociedad justa.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
-          <article class="career-card">
-            <img src="assets/img/carrera6.jpg" alt="" loading="lazy">
-            <button class="career-card-trigger" type="button" data-career-detail>
-              <span class="career-overlay"><span class="career-number">06</span><strong>Comunicación y creatividad</strong><span class="career-summary">Nuevas formas de contar y conectar.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span>
-            </button>
-          </article>
+        <div class="faculty-list" id="career-list" data-program-list aria-live="polite">
+          <section class="faculty-group" data-faculty-group>
+            <h3 class="faculty-title">Facultad de Ingeniería</h3>
+            <div class="career-grid">
+              <article class="career-card" data-career-name="Ingeniería de Sistemas e Informática" data-career-profile="Formación referencial en sistemas e informática. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ingeniería Ingeniería de Sistemas e Informática">
+                <img src="assets/img/carrera-sistemas.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">01</span><strong>Ingeniería de Sistemas e Informática</strong><span class="career-summary">Sistemas, informática y desarrollo tecnológico.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Ingeniería Civil" data-career-profile="Formación referencial en ingeniería civil. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ingeniería Ingeniería Civil">
+                <img src="assets/img/carrera-civil.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">02</span><strong>Ingeniería Civil</strong><span class="career-summary">Diseño y desarrollo de infraestructura.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Ingeniería Industrial" data-career-profile="Formación referencial en ingeniería industrial. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ingeniería Ingeniería Industrial">
+                <img src="assets/img/carrera-industrial.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">03</span><strong>Ingeniería Industrial</strong><span class="career-summary">Procesos, operaciones y mejora continua.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Ingeniería Mecánica y Electrónica" data-career-profile="Formación referencial en ingeniería mecánica y electrónica. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ingeniería Ingeniería Mecánica Electrónica">
+                <img src="assets/img/carrera-mecanica.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">04</span><strong>Ingeniería Mecánica / Electrónica</strong><span class="career-summary">Diseño, sistemas mecánicos y electrónicos.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+            </div>
+          </section>
+          <section class="faculty-group" data-faculty-group>
+            <h3 class="faculty-title">Facultad de Ciencias Empresariales y Económicas</h3>
+            <div class="career-grid">
+              <article class="career-card" data-career-name="Administración de Empresas" data-career-profile="Formación referencial en administración de empresas. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias Empresariales y Económicas Administración de Empresas">
+                <img src="assets/img/carrera-administracion.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">05</span><strong>Administración de Empresas</strong><span class="career-summary">Gestión de organizaciones y proyectos.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Contabilidad y Finanzas" data-career-profile="Formación referencial en contabilidad y finanzas. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias Empresariales y Económicas Contabilidad Finanzas">
+                <img src="assets/img/carrera-contabilidad.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">06</span><strong>Contabilidad y Finanzas</strong><span class="career-summary">Información financiera y gestión contable.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Marketing y Negocios Internacionales" data-career-profile="Formación referencial en marketing y negocios internacionales. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias Empresariales y Económicas Marketing Negocios Internacionales">
+                <img src="assets/img/carrera-marketing.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">07</span><strong>Marketing y Negocios Internacionales</strong><span class="career-summary">Estrategia comercial y mercados globales.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+            </div>
+          </section>
+          <section class="faculty-group" data-faculty-group>
+            <h3 class="faculty-title">Facultad de Ciencias de la Salud</h3>
+            <div class="career-grid">
+              <article class="career-card" data-career-name="Medicina Humana" data-career-profile="Formación referencial en medicina humana. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias de la Salud Medicina Humana">
+                <img src="assets/img/carrera-medicina.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">08</span><strong>Medicina Humana</strong><span class="career-summary">Cuidado de la salud y bienestar integral.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Enfermería" data-career-profile="Formación referencial en enfermería. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias de la Salud Enfermería">
+                <img src="assets/img/carrera-enfermeria.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">09</span><strong>Enfermería</strong><span class="career-summary">Atención y acompañamiento en salud.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Psicología" data-career-profile="Formación referencial en psicología. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Ciencias de la Salud Psicología">
+                <img src="assets/img/carrera-psicologia.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">10</span><strong>Psicología</strong><span class="career-summary">Bienestar y desarrollo de las personas.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+            </div>
+          </section>
+          <section class="faculty-group" data-faculty-group>
+            <h3 class="faculty-title">Facultad de Letras, Derecho y Humanidades</h3>
+            <div class="career-grid">
+              <article class="career-card" data-career-name="Derecho y Ciencias Políticas" data-career-profile="Formación referencial en derecho y ciencias políticas. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Letras Derecho y Humanidades Derecho Ciencias Políticas">
+                <img src="assets/img/carrera-derecho.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">11</span><strong>Derecho y Ciencias Políticas</strong><span class="career-summary">Justicia, ciudadanía e instituciones.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Educación y Humanidades" data-career-profile="Formación referencial en educación y humanidades. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Letras Derecho y Humanidades Educación Humanidades">
+                <img src="assets/img/carrera-educacion.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">12</span><strong>Educación y Humanidades</strong><span class="career-summary">Aprendizaje, cultura y desarrollo social.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+              <article class="career-card" data-career-name="Comunicación y Publicidad" data-career-profile="Formación referencial en comunicación y publicidad. Confirma la oferta y el perfil oficial con admisión." data-search-content="Facultad de Letras Derecho y Humanidades Comunicación Publicidad">
+                <img src="assets/img/carrera-comunicacion.jpg" alt="" loading="lazy">
+                <button class="career-card-trigger" type="button" data-career-detail><span class="career-overlay"><span class="career-number">13</span><strong>Comunicación y Publicidad</strong><span class="career-summary">Narrativas, medios y comunicación creativa.</span><span class="career-more">Ver detalles <span aria-hidden="true">↗</span></span></span></button>
+              </article>
+            </div>
+          </section>
           </div>
-        </div>
-        <div class="carousel-controls" aria-label="Controles de carreras">
-          <button type="button" data-carousel-prev aria-label="Carrera anterior">←</button>
-          <div class="carousel-indicators" data-carousel-indicators aria-label="Seleccionar carrera"></div>
-          <button type="button" data-carousel-next aria-label="Carrera siguiente">→</button>
-        </div>
+        <p class="content-note" data-career-search-status role="status" aria-live="polite"></p>
         <p class="content-note" data-program-status role="status" aria-live="polite"></p>
-        <p class="content-note">Las áreas mostradas son referenciales; los programas y vacantes deben confirmarse con la universidad.</p>
+        <p class="content-note" data-reference-note>Verifica con Admisión la oferta vigente, vacantes, requisitos y perfiles antes de tomar una decisión.</p>
       </div>
     </section>
 
@@ -215,43 +260,64 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- Pie institucional con ubicación, contacto, enlaces de servicio y canales sociales. -->
+  <footer class="site-footer" id="pie">
     <div class="footer-columns">
       <section class="footer-column">
-        <h2>Acerca de UNIP</h2>
-        <a class="brand brand-footer" href="index.html">
-          <img src="assets/img/logo.png" alt="" width="46" height="46">
-          <span><strong>UNIP</strong><small>Universidad</small></span>
-        </a>
-        <p>Institución universitaria comprometida con la excelencia educativa y tecnológica, formando a los profesionales que liderarán el mañana.</p>
-        <p>Aprende con propósito. Avanza con confianza.</p>
-      </section>
-      <section class="footer-column">
-        <h2>Enlaces Rápidos</h2>
-        <nav aria-label="Enlaces rápidos">
-          <a href="#contenido">Inicio</a><a href="#nosotros">Nosotros</a><a href="#carreras">Carreras Profesionales</a><a href="#malla">Malla Curricular</a><a href="login.html">Plataforma Intranet</a>
+        <h2>Ubicación</h2>
+        <p class="footer-address"><span aria-hidden="true">⌖</span> Campus Lima Norte<br>Av. Tecnológica 456, Lima, Perú</p>
+        <nav aria-label="Ubicación del campus">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Tecnol%C3%B3gica+456%2C+Lima%2C+Per%C3%BA" target="_blank" rel="noopener noreferrer">Ver ubicación en mapas <span aria-hidden="true">↗</span></a>
+          <a href="https://maps.google.com/?q=Av.+Tecnol%C3%B3gica+456,+Lima,+Per%C3%BA&amp;t=k" target="_blank" rel="noopener noreferrer">Visualizar el campus <span aria-hidden="true">↗</span></a>
         </nav>
       </section>
-      <section class="footer-column footer-contact">
-        <h2>Sedes y Contacto</h2>
-        <p><span aria-hidden="true">⌖</span> Sede Lima Norte: Av. Tecnológica 456</p>
-        <p><span aria-hidden="true">☎</span> Central Telefónica: (01) 123-4567</p>
-        <p><span aria-hidden="true">◉</span> WhatsApp Admisión: +51 987 654 321</p>
-        <p><span aria-hidden="true">✉</span> informes@uip.edu.pe</p>
+      <section class="footer-column">
+        <h2>Contacto</h2>
+        <div class="footer-contact">
+          <p><span aria-hidden="true">☎</span><a href="tel:+5111234567">Central telefónica: (01) 123-4567</a></p>
+          <p><span aria-hidden="true">◉</span><a href="https://wa.me/51987654321" target="_blank" rel="noopener noreferrer">WhatsApp: +51 987 654 321</a></p>
+          <p><span aria-hidden="true">✉</span><a href="mailto:informes@uip.edu.pe">informes@uip.edu.pe</a></p>
+          <a class="complaints-link" href="mailto:informes@uip.edu.pe?subject=Libro%20de%20Reclamaciones">Libro de Reclamaciones <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="footer-column">
+        <h2>Enlaces institucionales</h2>
+        <nav aria-label="Enlaces institucionales">
+          <a href="#contenido">Mapa del sitio</a>
+          <button class="footer-policy-link" type="button" data-open-terms>Términos y condiciones de uso</button>
+          <button class="footer-policy-link" type="button" data-open-terms>Política de privacidad</button>
+          <a href="mailto:informes@uip.edu.pe?subject=Consulta%20sobre%20devoluciones">Procedimiento de devoluciones</a>
+          <a href="login.html">Plataforma Intranet</a>
+        </nav>
       </section>
     </div>
-    <small class="copyright">© 2026 Universidad Nacional de Innovación Peruana. Todos los derechos reservados.</small>
+    <div class="footer-bottom">
+      <nav class="social-links" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v5h4v-5h3l1-4h-4V9c0-.7.3-1 1-1Z"></path></svg></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" class="social-dot"></circle></svg></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9v10M5 5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path></svg></a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="m10 9 5 3-5 3z" class="social-play"></path></svg></a>
+      </nav>
+      <small class="copyright">© <span data-current-year>2026</span> Universidad Nacional de Innovación Peruana. Todos los derechos reservados.</small>
+    </div>
   </footer>
   <dialog class="content-modal" data-career-modal aria-labelledby="career-modal-title">
     <button class="modal-close" type="button" data-modal-close aria-label="Cerrar ventana">×</button>
-    <p class="eyebrow"><span></span> Carrera profesional</p>
+    <p class="eyebrow"><span></span> Carrera · información referencial</p>
     <h2 id="career-modal-title" data-career-title></h2>
+    <div class="career-modal-badges">
+      <span data-career-faculty></span>
+      <span data-career-duration></span>
+      <span>Grado / título referencial</span>
+    </div>
     <div class="modal-detail-grid">
       <section><h3>Perfil profesional</h3><p data-career-profile></p></section>
-      <section><h3>Duración</h3><p data-career-duration></p></section>
-      <section><h3>Resumen de malla</h3><p data-career-curriculum></p><p class="modal-status" data-career-curriculum-status role="status" aria-live="polite"></p></section>
+      <section><h3>Grado y título</h3><p data-career-degree></p></section>
+      <section><h3>Campo laboral</h3><ul data-career-fields></ul></section>
+      <section class="career-curriculum-detail"><h3>Resumen de malla por ciclos</h3><p data-career-curriculum></p><ol data-career-curriculum-list></ol><p class="modal-status" data-career-curriculum-status role="status" aria-live="polite"></p></section>
     </div>
-    <a class="button button-dark" href="#admision" data-modal-admission>Consultar admisión <span aria-hidden="true">→</span></a>
+    <p class="content-note">La duración, el grado, el título y los cursos son referenciales; confirmar la oferta y los datos aprobados con la unidad académica.</p>
+    <a class="button button-dark" href="#admision" data-modal-admission>Postular a esta carrera <span aria-hidden="true">→</span></a>
   </dialog>
   <dialog class="content-modal process-modal" data-process-modal aria-labelledby="process-modal-title">
     <button class="modal-close" type="button" data-modal-close aria-label="Cerrar ventana">×</button>
