@@ -27,13 +27,18 @@
       <button class="sign-out-button" type="button" data-sign-out>Cerrar sesión</button>
     </div>
   </header>
+  <p class="intranet-status auth-status-banner" data-intranet-status role="status" aria-live="polite">Cargando tus cursos...</p>
   <main class="intranet-main" id="intranet-main" hidden>
     <section class="intranet-welcome">
       <p class="eyebrow"><span></span> Espacio docente</p>
       <h1>Tu aula, <em>en un solo lugar.</em></h1>
       <p>Gestiona cursos, comparte materiales y acompaña el progreso de tus estudiantes.</p>
     </section>
-    <p class="intranet-status" data-intranet-status role="status" aria-live="polite">Cargando tus cursos...</p>
+    <section class="academic-summary" data-academic-summary hidden aria-live="polite">
+      <p class="eyebrow"><span></span> Plana docente</p>
+      <h2 data-academic-program-name>Programas y cursos asignados</h2>
+      <p class="academic-context" data-academic-context></p>
+    </section>
     <section class="course-list" data-course-list aria-live="polite"></section>
   </main>
   <dialog class="content-modal" data-action-modal aria-labelledby="action-title">
@@ -41,6 +46,13 @@
     <p class="eyebrow"><span></span> Gestión del curso</p>
     <h2 id="action-title" data-action-title></h2>
     <form class="action-form" data-action-form></form>
+  </dialog>
+  <dialog class="content-modal syllabus-modal" data-syllabus-modal aria-labelledby="syllabus-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Cerrar sílabo">×</button>
+    <p class="eyebrow"><span></span> Documento académico</p>
+    <h2 id="syllabus-title" data-syllabus-title>Sílabo del curso</h2>
+    <div data-syllabus-content></div>
+    <button class="button button-submit" type="button" data-print-syllabus>Imprimir / Descargar PDF</button>
   </dialog>
   <dialog class="content-modal" data-grade-modal aria-labelledby="grade-title">
     <button class="modal-close" type="button" data-modal-close aria-label="Cerrar ventana">×</button>

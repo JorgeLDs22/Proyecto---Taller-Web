@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f4a">
+  <meta name="description" content="Intranet institucional UNIP para la comunidad educativa.">
+  <title>Intranet institucional | UNIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/login_styles.css">
+  <link rel="stylesheet" href="assets/css/intranet_styles.css">
+  <link rel="stylesheet" href="assets/css/administracion_styles.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/intranet-dashboard.js"></script>
+</head>
+<body class="school-admin-page">
+  <a class="skip-link" href="#community-workspace">Saltar al contenido</a>
+  <div class="school-admin-shell">
+    <aside class="admin-sidebar" data-community-sidebar>
+      <a class="admin-brand" href="index.html">
+        <img src="assets/img/logo.png" alt="" width="42" height="42">
+        <span><strong>UNIP</strong><small>Intranet institucional</small></span>
+      </a>
+      <button class="sidebar-collapse" type="button" data-community-toggle aria-expanded="false" aria-label="Abrir módulos">☰</button>
+      <nav class="admin-navigation" aria-label="Módulos disponibles">
+        <p class="navigation-label">Mi espacio</p>
+        <button type="button" class="admin-nav-item is-active" data-community-nav="inicio"><span aria-hidden="true">▦</span><span>Inicio</span></button>
+        <button type="button" class="admin-nav-item" data-community-nav="academico" data-module="academico"><span aria-hidden="true">▤</span><span>Académico</span></button>
+        <button type="button" class="admin-nav-item" data-community-nav="intranet" data-module="intranet"><span aria-hidden="true">▣</span><span>Intranet</span></button>
+        <button type="button" class="admin-nav-item" data-community-nav="tesoreria" data-module="tesoreria"><span aria-hidden="true">S/</span><span>Tesorería</span></button>
+        <button type="button" class="admin-nav-item" data-community-nav="verano" data-module="verano"><span aria-hidden="true">☼</span><span>Ciclo Verano</span></button>
+        <button type="button" class="admin-nav-item" data-community-nav="talleres" data-module="talleres"><span aria-hidden="true">⚒</span><span>Talleres</span></button>
+      </nav>
+      <a class="sidebar-home" href="index.html">← Portal institucional</a>
+    </aside>
+    <div class="admin-main-column">
+      <header class="admin-topbar">
+        <div><p class="admin-breadcrumb">UNIP <span>/</span> Intranet</p><h1 data-community-heading>Mi espacio institucional</h1></div>
+        <div class="admin-user-tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo oscuro</span>
+          </button>
+          <div class="admin-user-name"><strong data-community-user>Verificando sesión...</strong><small data-community-role></small></div>
+          <button class="sign-out-button" type="button" data-community-sign-out>Cerrar sesión</button>
+        </div>
+      </header>
+      <p class="intranet-status auth-status-banner" data-community-status role="status" aria-live="polite">Cargando módulos...</p>
+      <main class="admin-workspace" id="community-workspace" hidden>
+        <section class="admin-view is-visible" data-community-view="inicio">
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Comunidad educativa</p><h2 data-community-welcome>Bienvenido</h2></div></div>
+          <div class="module-card-grid" data-community-cards></div>
+          <section class="dashboard-card family-students-summary" data-linked-students-section hidden>
+            <p class="eyebrow"><span></span> Información vinculada</p><h3 data-linked-students-heading>Alumnos asociados a tu familia</h3>
+            <div class="people-record-list" data-linked-students></div>
+          </section>
+          <section class="dashboard-card academic-summary" data-linked-academic-section hidden aria-labelledby="linked-academic-title">
+            <p class="eyebrow"><span></span> Información académica</p><h3 id="linked-academic-title">Programa y cursos</h3>
+            <div class="academic-course-list" data-linked-academic></div>
+          </section>
+          <section class="dashboard-card academic-summary" data-teacher-courses-section hidden aria-labelledby="teacher-courses-title">
+            <p class="eyebrow"><span></span> Plana docente</p><h3 id="teacher-courses-title">Mis cursos asignados</h3>
+            <div class="academic-course-list" data-teacher-courses></div>
+          </section>
+        </section>
+        <section class="admin-view" data-community-view="academico" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Gestión pedagógica</p><h2>Académico</h2></div></div>
+          <div class="module-card-grid" data-academic-destinations></div>
+        </section>
+        <section class="admin-view" data-community-view="intranet" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Aprendizaje y comunicación</p><h2>Intranet</h2></div></div>
+          <div class="module-card-grid" data-intranet-destinations></div>
+        </section>
+        <section class="admin-view" data-community-view="tesoreria" hidden><div class="view-heading"><div><p class="eyebrow"><span></span> Finanzas</p><h2>Tesorería</h2></div></div><article class="module-placeholder"><h3>Módulo de Tesorería</h3><p>El acceso a este módulo depende de los permisos asignados a tu perfil.</p></article></section>
+        <section class="admin-view" data-community-view="verano" hidden><div class="view-heading"><div><p class="eyebrow"><span></span> Programación estacional</p><h2>Ciclo Verano</h2></div></div><article class="module-placeholder"><h3>Ciclo Verano</h3><p>Consulta la oferta y los horarios habilitados para tu perfil institucional.</p></article></section>
+        <section class="admin-view" data-community-view="talleres" hidden><div class="view-heading"><div><p class="eyebrow"><span></span> Actividades</p><h2>Talleres</h2></div></div><article class="module-placeholder"><h3>Talleres institucionales</h3><p>Consulta las actividades extracurriculares habilitadas para tu perfil.</p></article></section>
+      </main>
+    </div>
+  </div>
+  <footer class="intranet-footer"><a href="index.html">Portal UNIP</a><span>© <span data-current-year></span> Universidad Nacional de Innovación Peruana</span></footer>
+</body>
+</html>
