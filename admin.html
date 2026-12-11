@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f4a">
+  <meta name="description" content="Panel de administración institucional UNIP.">
+  <title>Administración universitaria | UNIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/login_styles.css">
+  <link rel="stylesheet" href="assets/css/intranet_styles.css">
+  <link rel="stylesheet" href="assets/css/administracion_styles.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/admin-dashboard.js"></script>
+</head>
+<body class="school-admin-page">
+  <a class="skip-link" href="#admin-workspace">Saltar al contenido</a>
+  <div class="school-admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar>
+      <a class="admin-brand" href="index.html">
+        <img src="assets/img/logo.png" alt="" width="42" height="42">
+        <span><strong>UNIP</strong><small>Panel institucional</small></span>
+      </a>
+      <button class="sidebar-collapse" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Contraer menú">☰</button>
+      <nav class="admin-navigation" aria-label="Módulos institucionales">
+        <p class="navigation-label">Gestión universitaria</p>
+        <button type="button" class="admin-nav-item is-active" data-admin-nav="dashboard"><span aria-hidden="true">▦</span><span>Dashboard</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="academico"><span aria-hidden="true">▤</span><span>Académico</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="intranet"><span aria-hidden="true">▣</span><span>Intranet</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="admision"><span aria-hidden="true">✉</span><span>Postulaciones</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="tesoreria"><span aria-hidden="true">S/</span><span>Tesorería</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="verano"><span aria-hidden="true">☼</span><span>Ciclo Verano</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="talleres"><span aria-hidden="true">⚒</span><span>Talleres</span></button>
+        <p class="navigation-label">Mantenimiento</p>
+        <button type="button" class="admin-nav-item" data-admin-nav="familias"><span aria-hidden="true">⌂</span><span>Familias</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="alumnos"><span aria-hidden="true">♙</span><span>Alumnos</span></button>
+        <button type="button" class="admin-nav-item" data-admin-nav="perfiles"><span aria-hidden="true">♙</span><span>Usuarios</span></button>
+      </nav>
+      <a class="sidebar-home" href="index.html">← Portal institucional</a>
+    </aside>
+
+    <div class="admin-main-column">
+      <header class="admin-topbar">
+        <div>
+          <p class="admin-breadcrumb">UNIP <span>/</span> Administración</p>
+          <h1 data-admin-greeting>Panel de administración</h1>
+        </div>
+        <div class="admin-user-tools">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Activar modo oscuro" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Modo oscuro</span>
+          </button>
+          <div class="admin-user-name"><strong data-admin-user-name>Verificando sesión...</strong><small data-admin-user-title>Administrador</small></div>
+          <button class="sign-out-button" type="button" data-admin-sign-out>Cerrar sesión</button>
+        </div>
+      </header>
+
+      <p class="intranet-status auth-status-banner admin-load-status" data-admin-status role="status" aria-live="polite">Verificando permisos...</p>
+      <main class="admin-workspace" id="admin-workspace" hidden>
+        <section class="admin-view is-visible" data-admin-view="dashboard" aria-labelledby="dashboard-title">
+          <div class="view-heading">
+            <div><p class="eyebrow"><span></span> Resumen institucional</p><h2 id="dashboard-title">Dashboard</h2></div>
+            <span class="date-chip" data-dashboard-date></span>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><span>Alumnos</span><strong data-metric-students>—</strong><small>Perfiles activos</small></article>
+            <article class="metric-card"><span>Docentes</span><strong data-metric-teachers>—</strong><small>Perfiles activos</small></article>
+            <article class="metric-card"><span>Programas</span><strong data-metric-programs>—</strong><small>Catálogo académico</small></article>
+            <article class="metric-card"><span>Cursos</span><strong data-metric-courses>—</strong><small>Oferta académica</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="dashboard-card">
+              <div class="card-heading"><div><p class="eyebrow"><span></span> Matrícula</p><h3>Alumnos por programa</h3></div></div>
+              <div class="chart-layout"><div class="donut-chart" data-enrollment-chart role="img" aria-label="Gráfico de matrículas por programa"></div><ul class="chart-legend" data-enrollment-legend></ul></div>
+            </article>
+            <article class="dashboard-card">
+              <div class="card-heading"><div><p class="eyebrow"><span></span> Usuarios</p><h3>Perfiles activos</h3></div></div>
+              <div class="staff-chart" data-staff-chart aria-label="Gráfico de cantidad de personal"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="admin-view" data-admin-view="academico" aria-labelledby="academico-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Gestión académica</p><h2 id="academico-title">Académico</h2></div></div>
+          <div class="module-card-grid">
+            <a class="module-card" href="#programas"><strong>Carreras / Programas académicos</strong><span>Catálogo de programas disponibles y su estado de publicación.</span><b>Ver programas →</b></a>
+            <a class="module-card" href="#cursos"><strong>Cursos y secciones</strong><span>Oferta académica, programas vinculados y docentes asignados.</span><b>Ver cursos →</b></a>
+            <a class="module-card" href="#matriculas"><strong>Matrículas y evaluaciones</strong><span>Consulta de matrículas y entregas de evaluaciones.</span><b>Ver matrículas →</b></a>
+          </div>
+        </section>
+
+        <section class="admin-view" data-admin-view="intranet" aria-labelledby="intranet-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Comunidad educativa</p><h2 id="intranet-title">Intranet</h2></div></div>
+          <div class="module-card-grid">
+            <a class="module-card" href="#vista-docente"><strong>Espacio docente</strong><span>Vista administrativa de cursos y docentes asignados.</span><b>Vista previa →</b></a>
+            <a class="module-card" href="#vista-alumno"><strong>Espacio alumno</strong><span>Vista administrativa de matrículas y cursos asignados.</span><b>Vista previa →</b></a>
+          </div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="admision" aria-labelledby="admission-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Admisión</p><h2 id="admission-title">Postulaciones y consultas</h2></div></div>
+          <p class="field-help">Registros del formulario público. El estado es de seguimiento administrativo; no confirma admisión formal.</p>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Solicitante</th><th>Carrera</th><th>Contacto</th><th>Consulta</th><th>Fecha</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody data-admission-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="programas" data-admin-parent="academico" data-admin-title="Carreras / Programas académicos" aria-labelledby="programs-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Catálogo académico</p><h2 id="programs-title">Carreras / Programas académicos</h2></div></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Programa</th><th>Área</th><th>Estado</th></tr></thead><tbody data-program-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="cursos" data-admin-parent="academico" data-admin-title="Cursos y secciones" aria-labelledby="courses-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Oferta académica</p><h2 id="courses-title">Cursos y secciones</h2></div></div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Código</th><th>Curso</th><th>Programa</th><th>Docente</th><th>Periodo</th><th>Estado</th></tr></thead><tbody data-course-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="matriculas" data-admin-parent="academico" data-admin-title="Matrículas y evaluaciones" aria-labelledby="enrollments-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Seguimiento académico</p><h2 id="enrollments-title">Matrículas y evaluaciones</h2></div></div>
+          <h3 class="table-section-title">Matrículas</h3>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Curso</th><th>Programa</th><th>Fecha</th></tr></thead><tbody data-enrollment-rows></tbody></table></div>
+          <h3 class="table-section-title">Entregas y evaluaciones</h3>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Curso</th><th>Evaluación</th><th>Nota</th><th>Fecha de entrega</th></tr></thead><tbody data-submission-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="vista-docente" data-admin-parent="intranet" data-admin-title="Vista previa docente" aria-labelledby="teacher-preview-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Intranet · Administración</p><h2 id="teacher-preview-title">Vista previa docente</h2></div></div>
+          <p class="field-help">Consulta administrativa de la oferta académica y los docentes asignados.</p>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Código</th><th>Curso</th><th>Programa</th><th>Docente</th><th>Periodo</th><th>Estado</th></tr></thead><tbody data-teacher-preview-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="vista-alumno" data-admin-parent="intranet" data-admin-title="Vista previa alumno" aria-labelledby="student-preview-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Intranet · Administración</p><h2 id="student-preview-title">Vista previa alumno</h2></div></div>
+          <p class="field-help">Consulta administrativa de las matrículas y los cursos asignados a cada alumno.</p>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Curso</th><th>Programa</th><th>Fecha</th></tr></thead><tbody data-student-preview-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view people-view" data-admin-view="familias" aria-labelledby="families-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Mantenimiento</p><h2 id="families-title">Familias registradas</h2></div><button class="button button-submit" type="button" data-family-new>Nueva familia <span aria-hidden="true">＋</span></button></div>
+          <div class="people-workspace">
+            <section class="people-list-panel" aria-label="Búsqueda de familias">
+              <div class="people-search">
+                <label for="family-search">Buscar por código o nombre</label><input id="family-search" type="search" data-family-search placeholder="Buscar familia...">
+                <div class="filter-row"><label for="family-year-filter">Año</label><select id="family-year-filter" data-family-year><option value="">Todos</option></select><label for="family-status-filter">Estado</label><select id="family-status-filter" data-family-status><option value="">Todos</option><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+                <label class="import-control" for="family-import">Importar Excel/CSV<input id="family-import" type="file" data-family-import accept=".xlsx,.xls,.csv"></label>
+                <p class="form-status" data-family-import-status role="status" aria-live="polite"></p>
+              </div>
+              <div class="people-record-list" data-family-list aria-live="polite"></div>
+            </section>
+            <section class="person-editor-panel" aria-label="Datos de la familia">
+              <h3 data-family-form-title>Datos de la Familia</h3>
+              <form class="person-form" data-family-form>
+                <input type="hidden" name="id">
+                <div class="person-tabs" role="tablist" aria-label="Secciones de familia">
+                  <button type="button" role="tab" class="is-selected" aria-selected="true" data-person-tab="family-main">Principal</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="family-father">Padre</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="family-mother">Madre</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="family-guardian">Apoderado</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="family-children">Hijos</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="family-user">Usuario</button>
+                </div>
+                <div class="person-tab-panel is-selected" data-person-panel="family-main">
+                  <label for="family-code">Código de familia</label><input id="family-code" name="family_code" required maxlength="32" pattern="[A-Za-z0-9-]{2,32}">
+                  <label for="family-name">Nombre de la familia</label><input id="family-name" name="full_name" required minlength="2" maxlength="160">
+                  <label for="family-ubigeo">Ubigeo peruano (6 dígitos)</label><input id="family-ubigeo" name="ubigeo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6">
+                  <label for="family-address">Dirección</label><input id="family-address" name="address" maxlength="300">
+                  <label for="family-phone">Teléfono</label><input id="family-phone" name="phone" type="tel" maxlength="30">
+                  <label for="family-registered">Fecha de registro</label><input id="family-registered" name="registered_on" type="date">
+                  <label for="family-system-profile">Perfil del sistema</label><input id="family-system-profile" name="system_profile" maxlength="120">
+                </div>
+                <div class="person-tab-panel" data-person-panel="family-father">
+                  <label for="father-name">Nombres y apellidos del padre</label><input id="father-name" name="father_full_name" maxlength="160">
+                  <label for="father-document">DNI/Documento</label><input id="father-document" name="father_document_number" inputmode="numeric" maxlength="12" pattern="[0-9]{8,12}">
+                  <label for="father-phone">Teléfono</label><input id="father-phone" name="father_phone" type="tel" maxlength="30">
+                  <label for="father-email">Correo</label><input id="father-email" name="father_email" type="email" maxlength="254">
+                  <label for="father-birth">Fecha de nacimiento</label><input id="father-birth" name="father_birth_date" type="date">
+                </div>
+                <div class="person-tab-panel" data-person-panel="family-mother">
+                  <label for="mother-name">Nombres y apellidos de la madre</label><input id="mother-name" name="mother_full_name" maxlength="160">
+                  <label for="mother-document">DNI/Documento</label><input id="mother-document" name="mother_document_number" inputmode="numeric" maxlength="12" pattern="[0-9]{8,12}">
+                  <label for="mother-phone">Teléfono</label><input id="mother-phone" name="mother_phone" type="tel" maxlength="30">
+                  <label for="mother-email">Correo</label><input id="mother-email" name="mother_email" type="email" maxlength="254">
+                  <label for="mother-birth">Fecha de nacimiento</label><input id="mother-birth" name="mother_birth_date" type="date">
+                </div>
+                <div class="person-tab-panel" data-person-panel="family-guardian">
+                  <label for="guardian-name">Nombres y apellidos del apoderado</label><input id="guardian-name" name="guardian_full_name" maxlength="160">
+                  <label for="guardian-document">DNI/Documento</label><input id="guardian-document" name="guardian_document_number" inputmode="numeric" maxlength="12" pattern="[0-9]{8,12}">
+                  <label for="guardian-relationship">Parentesco</label><input id="guardian-relationship" name="guardian_relationship" maxlength="80" placeholder="Ej. Tía, abuelo, tutor">
+                  <label for="guardian-phone">Teléfono</label><input id="guardian-phone" name="guardian_phone" type="tel" maxlength="30">
+                  <label for="guardian-email">Correo</label><input id="guardian-email" name="guardian_email" type="email" maxlength="254">
+                  <label for="guardian-birth">Fecha de nacimiento</label><input id="guardian-birth" name="guardian_birth_date" type="date">
+                </div>
+                <div class="person-tab-panel" data-person-panel="family-children">
+                  <label for="family-child-select">Vincular alumno existente</label><div class="inline-field"><select id="family-child-select" data-family-child-select><option value="">Selecciona un alumno</option></select><button type="button" data-family-add-child>Vincular</button></div>
+                  <div class="linked-children-list" data-family-children-list></div>
+                  <p class="field-help">Para crear un alumno nuevo, usa la sección Alumnos y selecciona esta familia.</p>
+                </div>
+                <div class="person-tab-panel" data-person-panel="family-user">
+                  <label for="family-account-email">Correo de contacto / cuenta</label><input id="family-account-email" name="account_email" type="email" maxlength="254">
+                  <label for="family-profile-id">Cuenta vinculada existente</label><select id="family-profile-id" name="profile_id" data-family-profiles><option value="">Sin cuenta vinculada</option></select>
+                  <label class="checkbox-field"><input name="is_active" type="checkbox" checked> Familia activa</label>
+                  <label for="family-avatar">Imagen de perfil (máximo 5 MB)</label><input id="family-avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
+                  <p class="field-help">Las cuentas se crean en Supabase Dashboard. Por seguridad, las contraseñas no se almacenan ni se modifican desde este formulario.</p>
+                </div>
+                <div class="form-actions"><button class="button button-submit" type="submit">Guardar familia <span aria-hidden="true">→</span></button><p class="form-status" data-family-status role="status" aria-live="polite"></p></div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-view people-view" data-admin-view="alumnos" aria-labelledby="students-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Mantenimiento</p><h2 id="students-title">Alumnos registrados</h2></div><button class="button button-submit" type="button" data-student-new>Nuevo alumno <span aria-hidden="true">＋</span></button></div>
+          <div class="people-workspace">
+            <section class="people-list-panel" aria-label="Búsqueda de alumnos">
+              <div class="people-search">
+                <label for="student-search">Buscar por código o nombre</label><input id="student-search" type="search" data-student-search placeholder="Buscar alumno...">
+                <div class="filter-row"><label for="student-year-filter">Año</label><select id="student-year-filter" data-student-year><option value="">Todos</option></select><label for="student-status-filter">Estado</label><select id="student-status-filter" data-student-status><option value="">Todos</option><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+                <label class="import-control" for="student-import">Importar Excel/CSV<input id="student-import" type="file" data-student-import accept=".xlsx,.xls,.csv"></label>
+                <p class="form-status" data-student-import-status role="status" aria-live="polite"></p>
+              </div>
+              <div class="people-record-list" data-student-list aria-live="polite"></div>
+            </section>
+            <section class="person-editor-panel" aria-label="Datos del alumno">
+              <h3 data-student-form-title>Datos del Alumno</h3>
+              <form class="person-form" data-student-form>
+                <input type="hidden" name="id">
+                <div class="person-tabs" role="tablist" aria-label="Secciones de alumno">
+                  <button type="button" role="tab" class="is-selected" aria-selected="true" data-person-tab="student-main">Principal</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="student-academic">Académicos</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="student-exit">Salida</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="student-system">Perfil del Sistema</button>
+                  <button type="button" role="tab" aria-selected="false" data-person-tab="student-family">Familia y Usuario</button>
+                </div>
+                <div class="person-tab-panel is-selected" data-person-panel="student-main">
+                  <label for="student-code">Código del alumno</label><input id="student-code" name="student_code" required maxlength="32" pattern="[A-Za-z0-9-]{2,32}">
+                  <label for="student-first-name">Nombres</label><input id="student-first-name" name="first_name" required minlength="2" maxlength="100">
+                  <label for="student-last-name">Apellidos</label><input id="student-last-name" name="last_name" required minlength="2" maxlength="120">
+                  <label for="student-document">DNI/Documento</label><input id="student-document" name="document_number" inputmode="numeric" maxlength="12" pattern="[0-9]{8,12}">
+                </div>
+                <div class="person-tab-panel" data-person-panel="student-academic">
+                  <label for="student-enrollment">Código de matrícula</label><input id="student-enrollment" name="enrollment_code" maxlength="32">
+                  <label for="student-program">Carrera / programa académico</label><select id="student-program" name="academic_program_id" data-student-program><option value="">Sin programa asignado</option></select>
+                  <label for="student-admission-year">Año de ingreso</label><input id="student-admission-year" name="admission_year" type="number" min="1900" max="2200">
+                  <h4 class="academic-load-heading">Cursos matriculados</h4>
+                  <div class="academic-course-list" data-student-courses aria-live="polite"><p class="field-help">Selecciona un alumno para consultar su carga académica.</p></div>
+                </div>
+                <div class="person-tab-panel" data-person-panel="student-exit">
+                  <label for="student-exit-date">Fecha de salida (opcional)</label><input id="student-exit-date" name="exit_date" type="date">
+                  <label for="student-exit-reason">Motivo de salida</label><textarea id="student-exit-reason" name="exit_reason" maxlength="500"></textarea>
+                </div>
+                <div class="person-tab-panel" data-person-panel="student-system">
+                  <label for="student-category">Categoría</label><input id="student-category" name="category" maxlength="80">
+                  <label for="student-profile">Perfil del sistema</label><input id="student-profile" name="system_profile" maxlength="120">
+                  <label for="student-campus">Sede</label><input id="student-campus" name="campus" maxlength="120">
+                </div>
+                <div class="person-tab-panel" data-person-panel="student-family">
+                  <label for="student-family-id">Familia vinculada</label><select id="student-family-id" name="family_id" data-student-family><option value="">Sin familia vinculada</option></select>
+                  <label for="student-account-email">Correo de contacto / cuenta</label><input id="student-account-email" name="account_email" type="email" maxlength="254">
+                  <label for="student-profile-id">Cuenta de alumno vinculada</label><select id="student-profile-id" name="profile_id" data-student-profiles><option value="">Sin cuenta vinculada</option></select>
+                  <label class="checkbox-field"><input name="is_active" type="checkbox" checked> Alumno activo</label>
+                  <label for="student-avatar">Imagen de perfil (máximo 5 MB)</label><input id="student-avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/webp">
+                  <p class="field-help">Las credenciales se provisionan en Supabase Dashboard; aquí no se guardan contraseñas.</p>
+                </div>
+                <div class="form-actions"><button class="button button-submit" type="submit">Guardar alumno <span aria-hidden="true">→</span></button><p class="form-status" data-student-status role="status" aria-live="polite"></p></div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-view table-view" data-admin-view="perfiles" aria-labelledby="profiles-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Gestión de cuentas</p><h2 id="profiles-title">Usuarios</h2></div></div>
+          <p class="field-help">Perfiles de alumnos, docentes y administradores. No se puede desactivar la cuenta administrativa en uso.</p>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Nombre</th><th>Código</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead><tbody data-profile-rows></tbody></table></div>
+        </section>
+
+        <section class="admin-view" data-admin-view="tesoreria" aria-labelledby="treasury-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Gestión económica</p><h2 id="treasury-title">Tesorería</h2></div></div>
+          <p class="field-help">Registro administrativo. No procesa pagos ni sustituye una pasarela o conciliación bancaria.</p>
+          <div class="people-workspace">
+            <section class="person-editor-panel">
+              <h3>Crear concepto de pago</h3>
+              <form class="person-form" data-fee-concept-form>
+                <label>Código<input name="code" required maxlength="32" pattern="[A-Z0-9-]{2,32}" placeholder="MAT-2026"></label>
+                <label>Concepto<input name="title" required minlength="2" maxlength="120" placeholder="Matrícula"></label>
+                <label>Monto (S/)<input name="amount" type="number" required min="0" step="0.01"></label>
+                <label>Descripción<textarea name="description" maxlength="500"></textarea></label>
+                <button class="button button-submit" type="submit">Guardar concepto</button>
+              </form>
+              <h3 class="table-section-title">Conceptos registrados</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Código</th><th>Concepto</th><th>Monto</th><th>Estado</th></tr></thead><tbody data-fee-concept-rows></tbody></table></div>
+              <h3 class="academic-load-heading">Asignar cargo a alumno</h3>
+              <form class="person-form" data-student-charge-form>
+                <label>Alumno<select name="student_id" required><option value="">Selecciona un alumno</option></select></label>
+                <label>Concepto<select name="fee_concept_id"><option value="">Cargo manual</option></select></label>
+                <label>Descripción<input name="description" required minlength="2" maxlength="160"></label>
+                <label>Monto (S/)<input name="amount" type="number" required min="0" step="0.01"></label>
+                <label>Vencimiento<input name="due_date" type="date"></label>
+                <button class="button button-submit" type="submit">Registrar cargo</button>
+              </form>
+            </section>
+            <section class="person-editor-panel">
+              <h3>Registrar pago recibido</h3>
+              <form class="person-form" data-payment-form>
+                <label>Cargo pendiente<select name="charge_id" required><option value="">Selecciona un cargo</option></select></label>
+                <label>Monto recibido (S/)<input name="amount" type="number" required min="0.01" step="0.01"></label>
+                <label>Referencia / comprobante<input name="reference" maxlength="120"></label>
+                <button class="button button-submit" type="submit">Registrar pago manual</button>
+              </form>
+              <h3 class="table-section-title">Cargos por alumno</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Concepto</th><th>Monto</th><th>Estado</th><th>Vence</th></tr></thead><tbody data-charge-rows></tbody></table></div>
+              <h3 class="table-section-title">Pagos registrados</h3>
+              <p class="field-help">Recaudación registrada: <strong data-payment-total>S/ 0.00</strong></p>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Monto</th><th>Referencia</th><th>Fecha</th></tr></thead><tbody data-payment-rows></tbody></table></div>
+            </section>
+          </div>
+        </section>
+        <section class="admin-view" data-admin-view="verano" aria-labelledby="summer-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Programación estacional</p><h2 id="summer-title">Ciclo Verano</h2></div></div>
+          <div class="people-workspace">
+            <section class="person-editor-panel"><h3>Publicar curso intensivo</h3>
+              <form class="person-form" data-summer-course-form>
+                <label>Código<input name="code" required maxlength="32" pattern="[A-Z0-9-]{2,32}"></label>
+                <label>Curso<input name="title" required minlength="2" maxlength="160"></label>
+                <label>Periodo<input name="period" maxlength="80" placeholder="Verano 2027"></label>
+                <label>Créditos<input name="credits" type="number" required min="0" step="0.5" value="0"></label>
+                <label>Vacantes<input name="vacancies" type="number" required min="1" step="1"></label>
+                <label>Horario<input name="schedule_text" maxlength="200"></label>
+                <label class="checkbox-field"><input name="is_published" type="checkbox"> Publicar en intranet alumno</label>
+                <button class="button button-submit" type="submit">Guardar curso de verano</button>
+              </form>
+            </section>
+            <section class="person-editor-panel"><h3>Oferta y matrículas</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Código</th><th>Curso</th><th>Periodo</th><th>Vacantes</th><th>Inscritos</th><th>Estado</th></tr></thead><tbody data-summer-rows></tbody></table></div>
+              <h3 class="table-section-title">Solicitudes de matrícula</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Curso</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr></thead><tbody data-summer-enrollment-rows></tbody></table></div>
+            </section>
+          </div>
+        </section>
+        <section class="admin-view" data-admin-view="talleres" aria-labelledby="workshops-title" hidden>
+          <div class="view-heading"><div><p class="eyebrow"><span></span> Actividades extracurriculares</p><h2 id="workshops-title">Talleres</h2></div></div>
+          <div class="people-workspace">
+            <section class="person-editor-panel"><h3>Crear taller extracurricular</h3>
+              <form class="person-form" data-workshop-form>
+                <label>Nombre<input name="title" required minlength="2" maxlength="140"></label>
+                <label>Descripción<textarea name="description" maxlength="1000"></textarea></label>
+                <label>Cupos<input name="capacity" type="number" required min="1" step="1"></label>
+                <label>Horario<input name="schedule_text" maxlength="200"></label>
+                <label>Instructor<input name="instructor" maxlength="120"></label>
+                <label class="checkbox-field"><input name="is_published" type="checkbox"> Publicar en intranet alumno</label>
+                <button class="button button-submit" type="submit">Guardar taller</button>
+              </form>
+            </section>
+            <section class="person-editor-panel"><h3>Catálogo y cupos</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Taller</th><th>Horario / instructor</th><th>Cupos</th><th>Inscritos</th><th>Estado</th></tr></thead><tbody data-workshop-rows></tbody></table></div>
+              <h3 class="table-section-title">Inscripciones</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Alumno</th><th>Taller</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr></thead><tbody data-workshop-enrollment-rows></tbody></table></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer class="intranet-footer"><a href="index.html">Portal UNIP</a><span>© <span data-current-year></span> Universidad Nacional de Innovación Peruana</span></footer>
+</body>
+</html>
